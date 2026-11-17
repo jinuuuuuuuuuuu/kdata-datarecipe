@@ -144,7 +144,7 @@
 | 피처 | 출처 |
 |---|---|
 | 공통 | 행정안전부 행정표준코드 「법정동코드 전체자료」, 통계청 SGIS 행정동 경계(지도용) |
-| 전력 | 한국전력공사 변전소·차단기 접속 여유(전력 담당 팀원 정리, 업로드 예정) |
+| 전력 | 한국전력공사 변전소·차단기 접속 여유(전력 담당 팀원 정리, `data/raw/power/전력_최종피쳐_공유용_v4_20261008.csv`) |
 | 신재생 | 한국에너지공단 「기초지자체별 신재생에너지 보급 현황」, 전국 태양광 발전사업 허가정보, 충청북도·고양시·성남시·화성시 허가·발전소 현황, 한전 지역별 PPA 계약현황, 한국에너지공단 풍력기 위치정보 |
 | 수자원 | 환경부 「상수도 통계」 2024, 국가수도기본계획 고시문(환경부고시 제2022-187호) |
 | 재해 | 재해 담당 팀원 정리(지진·홍수·산사태·산불·연안 위험), 전라남도 지방하천 현황, 인천광역시 하천 현황 |
@@ -172,7 +172,7 @@ python src/cooling/build_cooling_feature.py      # 냉각(약 2분)
 python src/merge_features.py                     # 수자원·냉각 통합
 python src/renewable/build_renewable_feature.py  # 신재생
 python src/disaster/build_disaster_feature.py    # 재해(재해 담당 파일 업로드 후)
-python src/ranking/build_ranking.py              # 최종 순위(전력 파일 업로드 후)
+python src/ranking/build_ranking.py              # 최종 순위
 python src/recipe/build_recipe_files.py          # 제출용 데이터셋·컬럼정의·템플릿
 python src/recipe/make_figures.py                # 결과 이미지
 ```

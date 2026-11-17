@@ -18,11 +18,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]  # 저장소 루트
 REPO = ROOT / "data" / "processed"
-# 전력 피처는 전력 담당 팀원이 올리는 파일(data/raw/power/)을 쓴다. 경로를 인자로 줄 수도 있다.
-POWER = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "raw" / "power" / "전력_최종피쳐_공유용_v4_20261006.csv"
+# 전력 피처는 전력 담당 팀원이 정리한 파일(data/raw/power/)을 쓴다. 경로를 인자로 줄 수도 있다.
+POWER = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "raw" / "power" / "전력_최종피쳐_공유용_v4_20261008.csv"
 OUT = REPO
 if not POWER.exists():
-    raise SystemExit(f"전력 피처 파일이 없습니다: {POWER} (전력 담당 팀원이 올린 파일 경로를 인자로 주세요)")
+    raise SystemExit(f"전력 피처 파일이 없습니다: {POWER} (파일 경로를 인자로 주세요)")
 KEY = "시군구코드"
 D_BASE = 4080.0
 
@@ -39,11 +39,11 @@ def read(p, **kw):
 
 
 pw = read(POWER)[[KEY, "시도명", "시군구명", "분류", "전력피쳐", "용량MW_2029", "결정전압", "수용가능_0.5GW"]]
-# 전력 담당 확인: 아래 6곳은 자료가 없는 것이 아니라 변전소 여유가 실제로 0이다. 원본 파일에는 빈 값(null)으로 들어 있어
-# 전력 산출 대상에서 빠졌으므로 0으로 채워 평가 대상에 포함한다(원본 파일은 수정하지 않는다).
+# 전력 담당 확인: 아래 6곳은 자료가 없는 것이 아니라 변전소 여유가 실제로 0이다. v4_20261006 파일에는 빈 값(null)으로 들어 있어
+# 0으로 채워 평가 대상에 포함한다(원본 파일은 수정하지 않는다). v4_20261008 파일은 이미 0으로 채워져 있어 그대로 통과한다.
 ZERO_FILL = {"12780": "강진군", "28155": "영종구", "28720": "옹진군", "47940": "울릉군", "50110": "제주시", "50130": "서귀포시"}
 _z = pw[KEY].isin(ZERO_FILL)
-assert _z.sum() == 6 and pw.loc[_z, ["전력피쳐", "용량MW_2029"]].isna().all().all(), "채울 대상이 결측이 아님"
+assert _z.sum() == 6 and (pw.loc[_z, ["전력피쳐", "용량MW_2029"]].isna() | (pw.loc[_z, ["전력피쳐", "용량MW_2029"]] == 0)).all().all(), "채울 대상이 결측도 0도 아님"
 pw.loc[_z, ["전력피쳐", "용량MW_2029"]] = 0.0
 pw.loc[_z, "수용가능_0.5GW"] = False
 pw.loc[_z, "분류"] = "분석대상"
